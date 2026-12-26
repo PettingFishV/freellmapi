@@ -23,4 +23,5 @@ Other conflicts: keep both behaviours. Drop a local change only when the owner s
 
 - `proxy.test.ts > sends a *.localhost subdomain direct`: Windows DNS cannot resolve `*.localhost`. `sync-upstream` waives it automatically.
 - `fallback-loop-hedge.test.ts`: timing-sensitive. `sync-upstream` reruns the file alone and waives it when the rerun passes.
+- `backup-restore-after-update.test.ts` expecting `N migrations, latest ...`: upstream pins its release migration counts. Add any new fork-only migration to `FORK_ONLY` in that file.
 - Any other failure stops the sync.

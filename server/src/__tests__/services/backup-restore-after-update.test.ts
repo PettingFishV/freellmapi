@@ -22,6 +22,8 @@ const hasNodeSqlite = (() => {
 })();
 
 const ALL = DEFAULT_MIGRATIONS.map((m) => m.filename);
+// Fork-only: this fork's builds of a release had applied these on top of upstream's count.
+const FORK_ONLY = ['20261119_000001_media_embedding_source.ts'];
 
 /** What earlier releases had applied. The later ones each lack a migration
  *  that was merged after its successor had been released. */
@@ -40,7 +42,7 @@ function release(name: string, latest: string, count: number, without?: string) 
   return {
     name,
     migrations: ALL.filter((m) => m <= latest && m !== without),
-    schema: `${count} migrations, latest ${latest}`,
+    schema: `${count + FORK_ONLY.filter((m) => m <= latest).length} migrations, latest ${latest}`,
   };
 }
 
