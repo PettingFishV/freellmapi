@@ -106,6 +106,7 @@ const PLATFORMS = [
   'cartesia',
   'silvr',
   'freetts',
+  'toshiv',
   'replicavox',
   'freeinference',
   'meganova',
