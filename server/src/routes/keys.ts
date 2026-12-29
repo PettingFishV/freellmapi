@@ -44,21 +44,24 @@ import { availableKeylessProviders, dismissAvailableKeylessProviders, enableAvai
 
 export const keysRouter = Router();
 
-// Providers whose free signup/key creation is unavailable keep their adapter
+// Providers without a usable no-card free tier keep their adapter
 // and catalog models so existing keys continue working. The setup
 // checklist stops suggesting them to anyone who has no key yet; the dashboard
 // pickers hide them through `hidden` in client/src/components/keys/shared.tsx.
 // Local fork: hide unconfigured key-required providers the operator judged
 // useless (dead sites, no free tier, or $1/month tiers). iFlytek Spark (xfyun)
 // is kept. Re-enable by removing the platform from this set.
-// (Upstream unlists aclide, waterfall and ainative; all included here.)
+// (Superset of upstream's set. Aion, Sail and Experiential Labs need a card, #2702.)
 const UNLISTED_PLATFORMS = new Set<string>([
   'aclide',
   'ainative',
+  'aion',
   'brave',
   'cerebras',
   'clod',
+  'experiential',
   'mistral',
+  'sail',
   'speka',
   'waterfall',
 ]);
@@ -107,6 +110,7 @@ const PLATFORMS = [
   'silvr',
   'freetts',
   'toshiv',
+  'stackbilt',
   'replicavox',
   'freeinference',
   'meganova',
@@ -844,6 +848,10 @@ keysRouter.post('/', async (req: Request, res: Response) => {
   const isKeyless = resolveProvider(platform)?.keyless === true;
   const rawKey = parsed.data.key?.trim() ?? '';
 
+  if (platform === 'stackbilt' && rawKey && rawKey !== 'no-key') {
+    res.status(400).json({ error: { message: 'Stackbilt supports anonymous use only; leave the key blank.' } });
+    return;
+  }
   const formatError = specialistKeyError(platform, rawKey);
   if (formatError) { res.status(400).json({ error: { message: formatError } }); return; }
   if (platform === 'speechflow' && !speechFlowCredentials(rawKey)) {

@@ -35,12 +35,22 @@ async function mount(component: ReactNode) {
   </QueryClientProvider></MemoryRouter>))
 }
 
+// Fork: these follow upstream and stay hidden from new-provider choices; saved keys keep their metadata.
+it.each(['aion', 'sail', 'experiential', 'iteracompute'])('keeps %s metadata for saved keys but excludes it from all shared new-provider choices', platform => {
+  expect(PLATFORMS.find(p => p.value === platform)).toMatchObject({ hidden: true, label: expect.any(String), url: expect.any(String) })
+  expect(LISTED_PLATFORMS.some(p => p.value === platform)).toBe(false)
+})
+
 // Local fork: aclide and waterfall stay pickable (server UNLISTED_PLATFORMS still hides them on the Keys list when unconfigured).
 it.each(['aclide', 'waterfall'])('keeps %s pickable for new keys in the local fork', platform => {
   expect(PLATFORMS.find(p => p.value === platform)).toMatchObject({ label: expect.any(String), url: expect.any(String) })
   expect(PLATFORMS.find(p => p.value === platform)?.hidden).toBeFalsy()
   expect(LISTED_PLATFORMS.some(p => p.value === platform)).toBe(true)
   expect(LISTED_PLATFORMS.some(p => p.value === 'clod')).toBe(true)
+})
+
+it('shows the free tier card requirement for saved Aion Labs keys (#2702)', () => {
+  expect(PLATFORMS.find(p => p.value === 'aion')?.label).toMatch(/card verification/i)
 })
 
 it('does not advertise a free tier for AINative (#2019)', () => {
@@ -71,6 +81,9 @@ it('lists Waterfall and ACLIDE in the add-key provider picker', async () => {
   expect(PLATFORMS.find(p => p.value === 'freetts')?.label).toMatch(/personal use only.*watermarked/i)
   expect(options).toContain('waterfall')
   expect(options).toContain('aclide')
+  expect(options).not.toContain('aion')
+  expect(options).not.toContain('sail')
+  expect(options).not.toContain('experiential')
 })
 
 it('offers Varosity without promising a recurring daily credit', async () => {
@@ -87,4 +100,7 @@ it('lists Waterfall and ACLIDE in the add-model provider picker', async () => {
   expect(options).toContain('groq')
   expect(options).toContain('waterfall')
   expect(options).toContain('aclide')
+  expect(options).not.toContain('aion')
+  expect(options).not.toContain('sail')
+  expect(options).not.toContain('experiential')
 })

@@ -39,6 +39,7 @@ import { NabhProvider } from './nabh.js';
 import { ZroProvider } from './zro.js';
 import { NovaiProvider } from './novai.js';
 import { ApifyProvider } from './apify.js';
+import { StackbiltProvider } from './stackbilt.js';
 import { HFSpacesProvider } from './hfspaces.js';
 import { DailyGateway } from './daily-gateways.js';
 import { FreeInferenceProvider } from './freeinference.js';
@@ -164,6 +165,7 @@ register(new SpeechFlowProvider());
 register(new SpecialistProvider('cloudinary', 'Cloudinary'));
 register(new SpecialistProvider('nyckel', 'Nyckel'));
 register(new SpecialistProvider('apiverve', 'APIVerve'));
+register(new StackbiltProvider());
 register(new SpecialistProvider('toshiv', 'Toshiv'));
 register(new SpecialistProvider('replicavox', 'Replicavox'));
 register(new SttAiProvider());
@@ -570,9 +572,9 @@ register(new OpenAICompatProvider({
   baseUrl: 'https://api.ainative.studio/api/v1',
 }));
 
-// Aion Labs — OpenAI-compatible aggregator (api.aionlabs.ai/v1). Free key from
-// aionlabs.ai (no card); recurring free availability is catalog-managed so
-// premium users see rows immediately and free users get them after 30 days.
+// Aion Labs — OpenAI-compatible aggregator (api.aionlabs.ai/v1). The free tier
+// requires card verification. Premium users see catalog rows immediately
+// and free users get them after 30 days.
 register(new OpenAICompatProvider({
   platform: 'aion',
   name: 'Aion Labs',
