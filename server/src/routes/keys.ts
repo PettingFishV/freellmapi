@@ -104,6 +104,7 @@ const PLATFORMS = [
   'gonkabroker',
   'nagaai',
   '60db',
+  'gradium',
   'rime',
   'typecast',
   'cartesia',
